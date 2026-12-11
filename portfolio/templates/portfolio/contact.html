@@ -1,0 +1,26 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<section class="wrap section">
+  <header class="page-heading"><h1>Contact</h1><p class="lede">Have a question about my work? Send me a message.</p></header>
+  <div class="detail-grid contact-layout">
+    <div class="panel">
+      {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_div }}
+        <button class="button" type="submit">Send message</button>
+      </form>
+    </div>
+    <section class="contact-direct" aria-labelledby="direct-contact-heading">
+      <h2 id="direct-contact-heading">Contact details</h2>
+      <address class="contact-details">
+        <a href="mailto:seth_bullard1@baylor.edu">seth_bullard1@baylor.edu</a>
+        <a href="tel:+18176941591">(817) 694-1591</a>
+        <a href="https://www.linkedin.com/in/seth-bullard">LinkedIn</a>
+        <span>Waco, Texas</span>
+      </address>
+    </section>
+  </div>
+</section>
+{% endblock %}

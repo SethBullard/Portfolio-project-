@@ -1,0 +1,34 @@
+{% load static %}
+{% if project.image %}
+  <img class="project-visual" src="{{ project.image.url }}" alt="{{ project.image_alt|default:project.title }}" loading="lazy">
+{% elif project.slug == "chatbot" %}
+  <div class="project-visual visual-chat" role="img" aria-label="Illustration of a job seeker asking what to negotiate and comparing salary, benefits, and flexibility.">
+    <div class="visual-chat-window" aria-hidden="true">
+      <span class="visual-chat-question">What can I negotiate?</span>
+      <span class="visual-chat-answer">Salary · Benefits · Flexibility</span>
+    </div>
+  </div>
+{% elif project.slug == "n8n-agent-workflow" %}
+  <div class="project-visual visual-workflow">
+    <img src="{% static 'portfolio/handyman-workflow.png' %}" width="3584" height="1458" alt="Crop of the AceHandyMan n8n workflow showing the intake, pricing, and scheduling agents." loading="lazy">
+  </div>
+{% elif project.slug == "langchain-agent" %}
+  <div class="project-visual visual-terminal" role="img" aria-label="Sample handyman workflow terminal showing a drywall request and the resulting 195-dollar draft quote.">
+    <div class="visual-terminal-window" aria-hidden="true">
+      <span>Drywall repair request</span>
+      <strong>Draft quote · $195</strong>
+    </div>
+  </div>
+{% elif project.slug == "google-ai-studio-media" %}
+  <img class="project-visual visual-film" src="{% static 'portfolio/last-revelation-still.png' %}" alt="Last Revelation concept image showing a character surrounded by red-lit robots in a corridor." loading="lazy">
+{% elif project.slug == "machine-learning" %}
+  <div class="project-visual visual-classification" role="img" aria-label="Examples from the machine-learning projects: a handwritten four and an 85 percent game-rating test accuracy score.">
+    <div class="visual-classification-example" aria-hidden="true">
+      <img src="{% static 'portfolio/machine-learning/digit-correct.png' %}" alt="" width="128" height="128" loading="lazy">
+      <span>Predicted digit <strong>4</strong></span>
+    </div>
+    <div class="visual-classification-score" aria-hidden="true"><strong>85%</strong><span>Game rating accuracy</span></div>
+  </div>
+{% elif project.slug == "pickleball-site" %}
+  <img class="project-visual visual-pickleball" src="{% static 'portfolio/pickleball-court.jpg' %}" alt="Two pickleball paddles and balls beside a net." loading="lazy">
+{% endif %}

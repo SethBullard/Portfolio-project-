@@ -1,0 +1,33 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow hero-kicker">Business · Analytics · Technology</p>
+      <h1>Seth Bullard</h1>
+      <p class="hero-subtitle">Baylor MBA candidate connecting business, data, and technology.</p>
+      <p class="lede">My experience spans accounting, finance, audit, risk management, and operations. I also build projects in AI, automation, web development, and digital media.</p>
+      <div class="actions">
+        <a class="button" href="{% url 'projects' %}">Explore projects</a>
+        <a class="button secondary" href="{% url 'resume' %}">View resume</a>
+      </div>
+    </div>
+    <figure class="portrait-frame hero-portrait">
+      <img class="portrait" src="{% static 'portfolio/seth-bullard-portrait.jpg' %}" width="1365" height="2048" alt="Portrait of Seth Bullard" fetchpriority="high">
+    </figure>
+  </div>
+</section>
+<dl class="wrap profile-facts" aria-label="Professional background">
+  <div><dt>Education</dt><dd>Baylor University MBA</dd></div>
+  <div><dt>Experience</dt><dd>Accounting, finance &amp; audit</dd></div>
+  <div><dt>Project work</dt><dd>AI, analytics &amp; web development</dd></div>
+</dl>
+<section class="wrap section home-projects" aria-labelledby="selected-heading">
+  <div class="section-heading">
+    <h2 id="selected-heading">Selected projects</h2>
+    <a href="{% url 'projects' %}">All projects</a>
+  </div>
+  {% include "portfolio/project_grid.html" with featured=True %}
+</section>
+{% endblock %}

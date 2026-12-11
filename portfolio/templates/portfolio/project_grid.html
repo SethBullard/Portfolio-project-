@@ -1,0 +1,21 @@
+<div class="project-grid">
+  {% for project in projects %}
+  <article class="card{% if featured and forloop.first %} card-featured{% endif %}">
+    <div class="card-media">{% include "portfolio/project_visual.html" %}</div>
+    <div class="card-body">
+      <p class="card-category">{{ project.get_category_display }}</p>
+      {% if heading == "h2" %}<h2 class="card-title">{{ project.title }}</h2>
+      {% else %}<h3 class="card-title">{{ project.title }}</h3>{% endif %}
+      {% if project.summary %}<p class="card-summary">{{ project.summary }}</p>{% endif %}
+      {% if project.tools %}
+      <ul class="tags card-tags" aria-label="Project technologies">
+        {% for tool in project.tools|slice:":3" %}<li>{{ tool }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      <a class="card-link" href="{{ project.get_absolute_url }}" aria-label="View project: {{ project.title }}">View project</a>
+    </div>
+  </article>
+  {% empty %}
+  <p>Project entries will appear here once added.</p>
+  {% endfor %}
+</div>

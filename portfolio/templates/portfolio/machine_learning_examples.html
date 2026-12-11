@@ -1,0 +1,92 @@
+{% load static %}
+<section class="ml-examples" aria-labelledby="ml-examples-heading">
+  <h2 id="ml-examples-heading">From training data to predictions</h2>
+  <ol class="ml-process" aria-label="How the models were trained and tested">
+    <li><strong>Train on labeled examples</strong><span>Show the model each example and its known rating, digit, or species.</span></li>
+    <li><strong>Predict from inputs alone</strong><span>Give it test examples and hold back their labels.</span></li>
+    <li><strong>Check the answers</strong><span>Compare each prediction with its actual label and look for patterns in the mistakes.</span></li>
+  </ol>
+  <div class="ml-example-grid">
+    <article class="panel ml-example">
+      <h3>Video game rating prediction</h3>
+      <p>A random forest learns to predict one of four age-rating categories from 32 yes-or-no game attributes. The model trained on 1,895 labeled games and predicted ratings for a separate file of 500 games before those predictions were compared with the supplied answers.</p>
+      <dl class="ml-metrics">
+        <div>
+          <dt>Overall test accuracy</dt><dd>85.0% <small>425 of 500</small></dd>
+          <dd class="ml-meter" aria-hidden="true"><meter min="0" max="100" value="85"></meter></dd>
+        </div>
+        <div>
+          <dt>Most-common-rating baseline</dt><dd>36.8%</dd>
+          <dd class="ml-meter" aria-hidden="true"><meter min="0" max="100" value="36.8"></meter></dd>
+        </div>
+        <div>
+          <dt>Accuracy on titles absent from training</dt><dd>85.3% <small>378 of 443</small></dd>
+          <dd class="ml-meter" aria-hidden="true"><meter min="0" max="100" value="85.3"></meter></dd>
+        </div>
+      </dl>
+      <p>Of the 500 test rows, 57 shared a title with the training data. That overlap limits how confidently the overall score generalizes to new games.</p>
+      <div class="actions">
+        <a href="{% static 'portfolio/machine-learning/game_rating_predictions.xlsx' %}" download>Download Excel results</a>
+        <a href="{% static 'portfolio/machine-learning/game_ratings.py' %}" download>Download the game-ratings Python script</a>
+      </div>
+      <details class="ml-details">
+        <summary>See the training and prediction code</summary>
+        <pre class="code-sample" tabindex="0" aria-label="Python model training and prediction"><code><span class="code-comment"># Fit on labeled training games</span>
+model = <span class="code-call">RandomForestClassifier</span>(
+    n_estimators=<span class="code-number">300</span>, random_state=<span class="code-number">42</span>, n_jobs=<span class="code-number">-1</span>
+)
+model.<span class="code-call">fit</span>(X_train, y_train[<span class="code-string">"Target"</span>])
+
+<span class="code-comment"># Predict ratings from test attributes</span>
+predicted_codes = model.<span class="code-call">predict</span>(X_test)</code></pre>
+      </details>
+      <details class="ml-details">
+        <summary>See which ratings the model confused</summary>
+        <div class="ml-table-scroll" tabindex="0" role="region" aria-label="Game rating counts">
+          <table class="ml-table">
+            <caption>Actual ratings in rows and predicted ratings in columns. Shaded cells are correct predictions.</caption>
+            <thead><tr><th scope="col">Actual rating</th><th scope="col">Everyone</th><th scope="col">Everyone 10+</th><th scope="col">Mature</th><th scope="col">Teen</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Everyone</th><td class="match">95</td><td>4</td><td>0</td><td>1</td></tr>
+              <tr><th scope="row">Everyone 10+</th><td>4</td><td class="match">112</td><td>0</td><td>10</td></tr>
+              <tr><th scope="row">Mature</th><td>0</td><td>0</td><td class="match">58</td><td>32</td></tr>
+              <tr><th scope="row">Teen</th><td>1</td><td>17</td><td>6</td><td class="match">160</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The most common mistake was predicting Teen for a game labeled Mature, which happened 32 times.</p>
+      </details>
+    </article>
+    <article class="panel ml-example">
+      <h3>Scikit-learn practice labs</h3>
+      <p>The digit and iris labs use k-nearest neighbors. The model checks which labeled examples are most similar to a new example, then predicts the category those neighbors most often belong to.</p>
+      <ul class="ml-labs">
+        <li>
+          <strong>Handwritten digits</strong>
+          <p>The model read 8×8 pixel grids and got 440 of 450 test digits right (97.8%). These are two actual test examples.</p>
+          <div class="ml-digit-examples">
+            <figure>
+              <img src="{% static 'portfolio/machine-learning/digit-correct.png' %}" width="128" height="128" alt="Pixel grid of a handwritten four" loading="lazy">
+              <figcaption><strong>Correct</strong> Predicted 4 · Actual 4</figcaption>
+            </figure>
+            <figure>
+              <img src="{% static 'portfolio/machine-learning/digit-error.png' %}" width="128" height="128" alt="Pixel grid of a handwritten three" loading="lazy">
+              <figcaption><strong>Incorrect</strong> Predicted 5 · Actual 3</figcaption>
+            </figure>
+          </div>
+          <a href="{% static 'portfolio/machine-learning/digits.py' %}" download>Download the digits script</a>
+        </li>
+        <li>
+          <strong>Iris species</strong>
+          <p>The model got 37 of 38 test flowers right (97.4%).</p>
+          <figure class="ml-iris-plot">
+            <img src="{% static 'portfolio/machine-learning/iris-petal-measurements.png' %}" width="945" height="532" alt="Scatter plot of iris training flowers by petal length and width. A circled test flower falls near the versicolor cluster." loading="lazy">
+            <figcaption>The model correctly predicted the circled flower was a versicolor. The plot shows two of the four measurements the model used.</figcaption>
+          </figure>
+          <a href="{% static 'portfolio/machine-learning/iris.py' %}" download>Download the iris script</a>
+        </li>
+        <li><strong>California housing and diabetes</strong><p>Practiced examining feature distributions and summary statistics. The housing lab also plots features against median home value.</p><div class="actions"><a href="{% static 'portfolio/machine-learning/california.py' %}" download>Download the housing script</a><a href="{% static 'portfolio/machine-learning/diabetes.py' %}" download>Download the diabetes script</a></div></li>
+      </ul>
+    </article>
+  </div>
+</section>

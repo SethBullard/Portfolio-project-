@@ -1,0 +1,119 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block content %}
+<article class="wrap section case-study">
+  <header class="page-heading case-heading{% if project.slug == 'pickleball-site' %} case-heading-with-image{% endif %}">
+    <div class="case-heading-copy">
+    <a class="back" href="{% url 'projects' %}">All projects</a>
+    <p class="eyebrow">{{ project.get_category_display }}</p>
+    <h1>{{ project.title }}</h1>
+    <p class="lede">{{ project.summary|default:"Project summary forthcoming." }}</p>
+    {% if project.tools %}
+    <ul class="tags case-tools" aria-label="Tools used">
+      {% for tool in project.tools %}<li>{{ tool }}</li>{% endfor %}
+    </ul>
+    {% else %}<p class="case-tools">Tools forthcoming.</p>{% endif %}
+    {% if project.demo_url or project.github_url or project.slug == "chatbot" or project.slug == "google-ai-studio-media" or project.slug == "langchain-agent" %}
+    <div class="actions">
+      {% if project.demo_url %}<a class="button" href="{{ project.demo_url }}">Open live demo</a>{% endif %}
+      {% if project.github_url %}<a class="button secondary" href="{{ project.github_url }}">View on GitHub</a>{% endif %}
+      {% if project.slug == "chatbot" %}<a class="button" href="#chatbot-demo-heading">Try the chatbot</a>{% endif %}
+      {% if project.slug == "google-ai-studio-media" %}<a class="button" href="#trailer-heading">Watch the trailer</a>{% endif %}
+      {% if project.slug == "langchain-agent" %}<a class="button" href="#handyman-demo-heading">Try a sample request</a>{% endif %}
+    </div>
+    {% endif %}
+    </div>
+    {% if project.slug == "pickleball-site" %}
+    <figure class="case-cover">{% include "portfolio/project_visual.html" %}</figure>
+    {% endif %}
+  </header>
+  {% if project.slug == "chatbot" %}
+  <section class="chatbot-demo" aria-labelledby="chatbot-demo-heading">
+    <div class="chatbot-demo-header">
+      <h2 id="chatbot-demo-heading">Try the chatbot</h2>
+      <a href="https://www.chatbase.co/chatbot-iframe/yLkz39-LHm00xgHPnoq51">Open in Chatbase</a>
+    </div>
+    <iframe
+      class="chatbot-frame"
+      src="https://www.chatbase.co/chatbot-iframe/yLkz39-LHm00xgHPnoq51"
+      title="Chatbot Project interactive demo"
+      width="100%"
+      height="700"
+      referrerpolicy="no-referrer-when-downgrade"
+      allow="microphone; fullscreen"
+    ></iframe>
+  </section>
+  {% endif %}
+  {% if project.slug == "n8n-agent-workflow" %}
+  <section class="chatbot-demo" aria-labelledby="workflow-heading">
+    <div class="chatbot-demo-header">
+      <h2 id="workflow-heading">AceHandyMan App workflow</h2>
+      <a href="http://localhost:5678/workflow/NTpZNFVMtVXLcZV8">Open local n8n editor</a>
+    </div>
+    {% if project.image %}
+    <figure class="detail-visual">
+      <a href="{{ project.image.url }}" aria-label="View the full-size workflow screenshot">
+        {% include "portfolio/project_visual.html" %}
+      </a>
+    </figure>
+    {% else %}
+    {% static "portfolio/handyman-workflow.png" as workflow_screenshot %}
+    <figure class="detail-visual">
+      <a href="{{ workflow_screenshot }}" aria-label="View the full-size workflow screenshot">
+        <img class="project-visual" src="{{ workflow_screenshot }}" alt="AceHandyMan n8n workflow showing the Google Sheets trigger, intake, pricing, scheduling, and customer communication branches." loading="lazy">
+      </a>
+    </figure>
+    {% endif %}
+    <ol class="panel workflow-steps">
+      <li><strong>Intake</strong> A new Google Sheets row starts the workflow. Requests needing intake review branch to a Gmail notification.</li>
+      <li><strong>Pricing</strong> The pricing agent looks up rates in Google Sheets, then a separate step calculates the total quote.</li>
+      <li><strong>Scheduling</strong> The scheduling agent processes the request. Cases needing review branch to a second Gmail notification.</li>
+      <li><strong>Communication</strong> The communications agent prepares the customer message. An email check controls whether Gmail sends it.</li>
+    </ol>
+  </section>
+  {% endif %}
+  {% if project.slug == "google-ai-studio-media" %}
+  {% static "portfolio/last-revelation-trailer.mp4" as trailer_url %}
+  <section class="trailer-section" aria-labelledby="trailer-heading">
+    <h2 id="trailer-heading">Watch the trailer</h2>
+    <video class="trailer-player" controls playsinline preload="metadata" poster="{% static 'portfolio/last-revelation-still.png' %}" aria-labelledby="trailer-heading">
+      <source src="{{ trailer_url }}" type="video/mp4">
+      <a href="{{ trailer_url }}">Open the trailer (MP4)</a>
+    </video>
+  </section>
+  {% endif %}
+  {% if project.slug == "machine-learning" %}
+  {% include "portfolio/machine_learning_examples.html" %}
+  {% endif %}
+  {% if project.slug == "langchain-agent" %}
+  {% include "portfolio/langchain_handyman_examples.html" %}
+  {% endif %}
+  <div class="case-content">
+    <nav class="case-index" aria-label="Case study sections">
+      <p>In this case study</p>
+      <a href="#business-problem">Business problem</a>
+      <a href="#key-features">Key features</a>
+      <a href="#contribution">My role</a>
+      <a href="#challenge">Biggest challenge</a>
+      <a href="#lessons">What I learned</a>
+    </nav>
+    <div class="prose case-prose">
+      <section id="business-problem"><h2>Business problem</h2>{{ project.business_problem|default:"Details forthcoming."|linebreaks }}</section>
+      <section id="key-features"><h2>Key features</h2>
+        {% if project.features %}
+        <ul>{% for feature in project.features %}<li>{{ feature }}</li>{% endfor %}</ul>
+        {% else %}<p>Details forthcoming.</p>{% endif %}
+      </section>
+      <section id="contribution"><h2>My role and contribution</h2>{{ project.contribution|default:"Details forthcoming."|linebreaks }}</section>
+      <section id="challenge"><h2>Biggest challenge</h2>{{ project.biggest_challenge|default:"Details forthcoming."|linebreaks }}</section>
+      <section id="lessons"><h2>What I learned</h2>{{ project.lessons_learned|default:"Details forthcoming."|linebreaks }}</section>
+    </div>
+  </div>
+  {% if project.slug != "n8n-agent-workflow" and project.slug != "pickleball-site" %}
+    {% if project.image or project.slug == "chatbot" %}
+    <figure class="case-supporting-visual detail-visual">{% include "portfolio/project_visual.html" %}</figure>
+    {% endif %}
+  {% endif %}
+</article>
+{% endblock %}

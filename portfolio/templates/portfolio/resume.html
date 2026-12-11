@@ -1,0 +1,52 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block title %}Resume{% endblock %}
+{% block content %}
+<section class="wrap section">
+  <header class="page-heading">
+    <h1>Resume</h1>
+    <p class="lede">Baylor MBA candidate with experience in accounting, finance, and audit, including financial analysis, risk and controls, and operational improvement across aviation, public accounting, and utilities.</p>
+    <a class="button" href="{% static 'portfolio/seth-bullard-resume.docx' %}" download>Download resume (Word)</a>
+  </header>
+  <div class="detail-grid resume-layout">
+    <section class="prose resume-timeline" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+      <article class="resume-entry">
+        <h3>Frontier Airlines</h3>
+        <p class="resume-meta">Internal Audit Intern · Summer 2026</p>
+        <p>Completed more than 50 tests of financial, operational, and technology controls, reducing the audit team’s workload by approximately 75 hours. Developed a roadmap for introducing third-party risk management procedures.</p>
+      </article>
+      <article class="resume-entry">
+        <h3>Forvis Mazars</h3>
+        <p class="resume-meta">Audit Intern · Winter 2025</p>
+        <p>Performed substantive testing across five clients and helped team leads track milestones and budgets of $100,000 or more.</p>
+      </article>
+      <article class="resume-entry">
+        <h3>Southwest Airlines</h3>
+        <p class="resume-meta">Accounting and Finance Intern · Summer 2023</p>
+        <p>Reconciled more than 100 transactions totaling over $1 million and analyzed more than 8,000 transactions in Excel to identify unprocessed credits.</p>
+      </article>
+      <article class="resume-entry">
+        <h3>Tri-County Electric Cooperative</h3>
+        <p class="resume-meta">Accounting Intern · Summer 2022</p>
+        <p>Supported accounting and operations through project expense tracking, grant documentation, and records review.</p>
+      </article>
+      <article class="resume-entry">
+        <h3>Additional public accounting experience</h3>
+        <p>Audit internships at Eide Bailly LLP (Summer 2024) and Pattillo, Brown &amp; Hill (2024–2026).</p>
+      </article>
+    </section>
+    <section class="resume-education" aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+      <article class="resume-entry">
+        <h3>Baylor University</h3>
+        <p>Master of Business Administration<br>Expected December 2026 · GPA 3.9</p>
+      </article>
+      <article class="resume-entry">
+        <h3>Baylor University</h3>
+        <p>Bachelor of Business Administration<br>Accounting and Management Information Systems<br>December 2024 · GPA 3.84 · Magna Cum Laude</p>
+      </article>
+    </section>
+  </div>
+</section>
+{% endblock %}

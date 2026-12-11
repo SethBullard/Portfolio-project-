@@ -1,0 +1,69 @@
+<section class="ml-examples" aria-labelledby="handyman-demo-heading">
+  <h2 id="handyman-demo-heading">Try a sample request</h2>
+  <p class="handyman-demo-intro">Choose a sample form submission to see what the workflow returned in the terminal. These replays use test data and sample AI matches.</p>
+  <div class="handyman-scenarios">
+    <details class="panel handyman-scenario" name="handyman-scenario" open>
+      <summary>Drywall repair <span>Quote ready</span></summary>
+      <div class="handyman-replay">
+        <div class="handyman-request">
+          <h3>Customer submits a form</h3>
+          <blockquote>There’s a hole in my drywall that needs patching.</blockquote>
+          <dl>
+            <dt>ZIP code</dt><dd>99999</dd>
+            <dt>Urgency</dt><dd>High</dd>
+          </dl>
+        </div>
+        <div class="handyman-terminal">
+          <h3>Terminal preview <span>Draft email</span></h3>
+          <div class="handyman-terminal-body">
+            <p><strong>Ace Handyman – Service quote and availability</strong></p>
+            <p>Service: Drywall<br>Total estimated quote: <strong>$195.00</strong></p>
+            <p>Three appointment options for December 10, 2026 (CST)</p>
+            <ul>
+              <li>Noon–1 p.m.</li>
+              <li>1–2 p.m.</li>
+              <li>2–3 p.m.</li>
+            </ul>
+            <p>Please reply with your preferred option.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+    <details class="panel handyman-scenario" name="handyman-scenario">
+      <summary>Vague repair request <span>Clarification needed</span></summary>
+      <div class="handyman-replay">
+        <div class="handyman-request">
+          <h3>Customer submits a form</h3>
+          <blockquote>Something in my house needs fixing.</blockquote>
+        </div>
+        <div class="handyman-terminal">
+          <h3>Terminal preview <span>Draft email</span></h3>
+          <div class="handyman-terminal-body">
+            <p><strong>Ace Handyman – More information needed</strong></p>
+            <p>Before we can prepare your quote, could you please provide additional details about the repair or service you need?</p>
+          </div>
+        </div>
+      </div>
+    </details>
+    <details class="panel handyman-scenario" name="handyman-scenario">
+      <summary>Urgent job with a later date <span>Manual review</span></summary>
+      <div class="handyman-replay">
+        <div class="handyman-request">
+          <h3>Customer submits a form</h3>
+          <blockquote>There’s a hole in my drywall that needs patching.</blockquote>
+          <dl>
+            <dt>Urgency</dt><dd>High</dd>
+            <dt>Requested date</dt><dd>December 20, 2026</dd>
+          </dl>
+        </div>
+        <div class="handyman-terminal">
+          <h3>Terminal preview <span>Manual review</span></h3>
+          <div class="handyman-terminal-body">
+            <p>Requested date conflicts with selected urgency window.</p>
+            <p>The workflow stopped before drafting a reply.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>

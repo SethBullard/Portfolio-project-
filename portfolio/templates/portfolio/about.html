@@ -1,0 +1,25 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="wrap section about-layout">
+  <div>
+    <header class="page-heading about-heading">
+      <p class="eyebrow">About</p>
+      <h1>Seth Bullard</h1>
+      <p class="lede">I’m a Baylor MBA candidate with a foundation in accounting and management information systems. My experience spans accounting, finance, and audit, with work in risk management, data analysis, and process improvement.</p>
+    </header>
+    <div class="prose">
+      <p>At Southwest Airlines, I analyzed transaction data and identified unprocessed credits. At Frontier Airlines, I tested financial, operational, and technology controls and developed a roadmap for third-party risk management. I’ve also tested financial records across industries in public accounting and supported accounting and operations at Tri-County Electric Cooperative.</p>
+      <p>My technical coursework puts that business perspective to work. I built the <a href="https://pickleball-site-9xm0.onrender.com/">Waco Regional Pickleball site</a> to manage leagues, schedules, and scores. I’ve also designed AI-assisted workflows for service requests and tested a machine-learning model for video game ratings. I collaborated on an AI-generated film trailer, where the work centered on storytelling and visual consistency.</p>
+    </div>
+    <div class="actions">
+      <a class="button" href="{% url 'resume' %}">View resume</a>
+      <a class="button secondary" href="{% url 'projects' %}">Browse projects</a>
+    </div>
+  </div>
+  <figure class="portrait-frame about-portrait">
+    <img class="portrait" src="{% static 'portfolio/seth-bullard-portrait.jpg' %}" width="1365" height="2048" alt="Portrait of Seth Bullard" fetchpriority="high">
+  </figure>
+</section>
+{% endblock %}

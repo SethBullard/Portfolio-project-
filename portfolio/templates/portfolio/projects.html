@@ -1,0 +1,10 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<section class="wrap section">
+  <header class="page-heading"><h1>Projects</h1>
+    <p class="lede">Case studies in applied AI, workflow automation, machine learning, and web development.</p>
+  </header>
+  {% include "portfolio/project_grid.html" with heading="h2" %}
+</section>
+{% endblock %}
